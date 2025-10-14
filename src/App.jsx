@@ -351,8 +351,8 @@ function App() {
         theme="dark"
       />
       <Navbar />
-      <div className="md:container md:mx-auto mt-18">
-        <h1 className="font-extrabold text-center text-4xl tracking-wide text-indigo-100 drop-shadow-lg">
+      <div className="md:container md:mx-auto mx-5 mt-8 md:mt-16">
+        <h1 className="font-bold md:font-extrabold text-center text-lg md:text-4xl tracking-wide text-indigo-100 drop-shadow-lg">
           Save your Tasks at one place
         </h1>
         <div className="addTodo my-5">
@@ -365,7 +365,7 @@ function App() {
               onChange={handleChange}
               value={todo}
               type="text"
-              className={`mx-1 bg-indigo-950/40 text-indigo-100 rounded-lg w-full py-2 px-4 border transition-all duration-300 shadow-inner focus:outline-none focus:ring-2 focus:ring-indigo-400 placeholder-indigo-300 ${
+              className={`mx-1 bg-indigo-950/40 text-indigo-100 rounded-lg w-full py-1 md:py-2 px-4 border transition-all duration-300 shadow-inner focus:outline-none focus:ring-2 focus:ring-indigo-400 placeholder-indigo-300 ${
                 isRecording
                   ? "border-red-500 animate-pulse"
                   : "border-indigo-500/50"
@@ -374,13 +374,13 @@ function App() {
             <button
               onClick={handleAdd}
               disabled={todo.length <= 3}
-              className="mx-1 px-4 py-2 bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-300 text-white font-semibold rounded-lg shadow-[0_0_15px_rgba(99,102,241,0.8)] transition-all duration-300 ease-in-out disabled:bg-indigo-800/40"
+              className="text-sm md:text-base mx-1 px-4 py-1 md:py-2 bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-300 text-white font-semibold rounded-lg shadow-[0_0_15px_rgba(99,102,241,0.8)] transition-all duration-300 ease-in-out disabled:bg-indigo-800/40"
             >
               Save
             </button>
             <button
               onClick={handleVoiceInput}
-              className={`px-4 py-2 text-white font-semibold rounded-lg shadow-[0_0_15px_rgba(99,102,241,0.8)] transition-all duration-300 ease-in-out ${
+              className={`px-4 py-1 md:py-2 text-white font-semibold rounded-lg shadow-[0_0_15px_rgba(99,102,241,0.8)] transition-all duration-300 ease-in-out ${
                 isRecording
                   ? "bg-red-600 shadow-[0_0_25px_rgba(239,68,68,0.9)] animate-pulse"
                   : "bg-indigo-500 hover:bg-indigo-400"
@@ -391,7 +391,7 @@ function App() {
           </div>
         </div>
         <label className="flex items-center cursor-pointer my-5 space-x-3">
-          <span className="text-md font-extrabold text-indigo-100  drop-shadow-lg">
+          <span className="text-md font-bold md:font-extrabold text-indigo-100 drop-shadow-lg">
             Show Finished
           </span>
 
@@ -404,12 +404,12 @@ function App() {
               onChange={toggleFinished}
             />
             <div
-              className={`block w-14 h-8 rounded-full transition-colors duration-300 shadow-inner ${
+              className={`block w-10 h-4 md:w-14 md:h-8 rounded-full transition-colors duration-300 shadow-inner ${
                 showFinished ? "bg-indigo-500" : "bg-indigo-200/40"
               }`}
             ></div>
             <div
-              className={`dot absolute left-1 top-1 w-6 h-6 rounded-full bg-white shadow-md transition-transform duration-300 ${
+              className={`dot absolute left-0.5 top-0.5 md:left-1 md:top-1 h-3 w-3 md:w-6 md:h-6 rounded-full bg-white shadow-md transition-transform duration-300 ${
                 showFinished ? "translate-x-6" : ""
               }`}
             ></div>
@@ -418,12 +418,12 @@ function App() {
 
         <div className="h-[1px] bg-indigo-200/30 w-[90%] mx-auto my-3"></div>
         <div className="flex justify-between items-center my-4">
-          <h2 className="text-2xl font-bold drop-shadow-lg text-indigo-100">
+          <h2 className="text-sm md:text-2xl font-bold drop-shadow-lg text-indigo-100">
             Your Tasks
           </h2>
 
           <div className="text-center">
-            <p className="font-bold text-lg text-indigo-100  drop-shadow-md">
+            <p className="font-bold text-sm md:text-lg text-indigo-100  drop-shadow-md">
               🔥 Streak: {streak} days
             </p>
             <div className="flex justify-center">
@@ -438,7 +438,7 @@ function App() {
             </div>
           </div>
 
-          <div className="w-23 drop-shadow-[0_0_10px_rgba(99,102,241,0.7)]">
+          <div className="w-15 md:w-23 drop-shadow-[0_0_10px_rgba(99,102,241,0.7)]">
             {" "}
             <CircularProgressbar
               value={progress}
@@ -463,9 +463,9 @@ function App() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -20 }} // fade out + slide up
                 transition={{ duration: 0.5, ease: "easeInOut" }}
-                className="bg-white rounded-2xl shadow p-4"
+                className="rounded-2xl shadow p-4"
               >
-                 <div className="min-h-[300px]"> 
+                 <div className="min-h-[500px]"> 
                 <Line
                   data={getWeeklyData()}
                   options={{
@@ -502,7 +502,7 @@ function App() {
                 transition={{ duration: 0.4, ease: "easeInOut" }}
               >
                 {todos.length === 0 && (
-                  <div className="flex justify-center items-center h-full min-h-[300px] font-semibold text-indigo-200/60 text-4xl">
+                  <div className="flex justify-center items-center h-full min-h-[300px] font-semibold text-gray-300 animate-pulse text-2xl md:text-5xl">
                     No Task to display
                   </div>
                 )}
@@ -512,7 +512,7 @@ function App() {
                     (showFinished || !item.isCompleted) && (
                       <div
                         key={item.id}
-                        className="todo flex justify-between my-4 p-3 rounded-lg bg-indigo-900/40 border border-indigo-400/30 shadow-[0_0_15px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.6)] transition-all duration-300"
+                        className="todo text-sm md:text-base flex justify-between items-center my-1.5 md:my-4 p-3 rounded-lg bg-indigo-900/40 border border-indigo-400/30 shadow-[0_0_15px_rgba(99,102,241,0.3)] hover:shadow-[0_0_25px_rgba(99,102,241,0.6)] transition-all duration-300"
                       >
                         <div className="flex gap-5 items-center">
                           <input
@@ -532,7 +532,7 @@ function App() {
                           >
                             {item.todo}
                             <span
-                              className={`text-xs px-2 py-1 rounded mx-3  ${item.colorClass}`}
+                              className={`text-xs px-1 md:px-2 py-0.5 md:py-1 rounded mx-3  ${item.colorClass}`}
                             >
                               {item.category}
                             </span>
@@ -570,18 +570,18 @@ function App() {
             )}
           </AnimatePresence>
         </div>
-        <div className="fixed bottom-4 right-4 flex flex-col justify-center items-center gap-2">
+        <div className="fixed bottom-4 md:bottom-8 right-4 md:right-8 flex flex-col justify-center items-center gap-2">
           <button
             onClick={clearAllTodos}
-            className="px-6 py-3 bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-300 text-white font-semibold rounded-xl shadow-[0_0_15px_rgba(99,102,241,0.8)] transition-all duration-300 ease-in-out"
+            className="px-4 md:px-6 py-2 md:py-3 bg-indigo-500 hover:bg-indigo-400 active:bg-indigo-300 text-white font-semibold rounded-xl shadow-[0_0_15px_rgba(99,102,241,0.8)] transition-all duration-300 ease-in-ou text-sm md:text-base"
           >
             Clear All Your Tasks
           </button>
         </div>
-        <div className="p-4">
+        <div className="fixed bottom-4 md:bottom-8 left-4 md:left-8">
           {/* Toggle Button */}
           <button
-            className="fixed bottom-4 left-4 px-6 py-3 bg-purple-500 hover:bg-purple-400 active:bg-purple-300 text-white font-semibold rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.8)] transition-all duration-300 ease-in-out"
+            className=" px-4 md:px-6 py-2 md:py-3 bg-purple-500 hover:bg-purple-400 active:bg-purple-300 text-white font-semibold rounded-xl shadow-[0_0_15px_rgba(168,85,247,0.8)] transition-all duration-300 ease-in-out text-sm md:text-base"
             onClick={() => setShowChart(!showChart)}
           >
             {showChart ? "Hide Analytics" : "Show Analytics"}
