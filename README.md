@@ -1,12 +1,86 @@
-# React + Vite
+# MyTask
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A productivity-focused task management application with task organization, progress tracking, interactive analytics, gamification, and natural-language task scheduling.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Create, edit, complete, and delete tasks
+- Task organization and status management
+- Task progress tracking
+- Productivity analytics with interactive charts
+- Gamification system to encourage consistent task completion
+- Circular progress indicators for visual progress tracking
+- Natural-language date and time parsing
+- Smooth UI animations and transitions
+- Toast notifications for user feedback
+- Responsive interface for different screen sizes
+- Unique task identification using UUIDs
 
-## Expanding the ESLint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Frontend
+
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+
+### UI & UX
+
+- Framer Motion
+- React Icons
+- React Toastify
+- React Circular Progressbar
+
+### Data Visualization
+
+- Chart.js
+- React Chart.js 2
+
+### Natural Language & Utilities
+
+- Chrono
+- Compromise
+- UUID
+
+## 📊 Analytics & Productivity
+
+MyTask goes beyond basic task management by providing visual feedback about productivity and task completion.
+
+The application uses Chart.js and circular progress indicators to visualize task-related metrics and progress, while the gamification system encourages users to consistently complete tasks and maintain productivity.
+
+## 🧠 Natural-Language Task Scheduling
+
+MyTask uses Chrono to interpret natural-language date and time expressions, allowing users to work with more human-friendly task scheduling input.
+
+Compromise is also used for lightweight text processing within the application.
+
+## 🎨 UI & Experience
+
+The interface focuses on providing a clean, responsive, and interactive productivity experience with:
+
+- Smooth animations using Framer Motion
+- Interactive visual feedback
+- Responsive layouts
+- Progress visualization
+- Toast-based notifications
+- Consistent iconography
+
+## 📁 Project Structure
+
+```text
+MyTask/
+├── public/
+├── src/
+│   ├── components/
+│   ├── ...
+│   ├── App.jsx
+│   └── main.jsx
+├── package.json
+├── vite.config.js
+└── README.md
+````
+
+## 🌐 Live Demo
+
+[View MyTask](https://myyytask.netlify.app/)
